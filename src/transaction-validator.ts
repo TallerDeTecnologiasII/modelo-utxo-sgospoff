@@ -41,13 +41,25 @@ export class TransactionValidator {
       );
     }
 
-    // Validación de montos menores o iguales a cero
+    // Validación de montos menores a cero
     for (const [index, output] of transaction.outputs.entries()) {
-      if (output.amount <= 0) {
+      if (output.amount < 0) {
         errors.push(
           createValidationError(
             VALIDATION_ERRORS.NEGATIVE_AMOUNT,
-            `Output at index ${index} has non-positive amount: ${output.amount}`
+            `Output at index ${index} has negative amount: ${output.amount}`
+          )
+        );
+      }
+    }
+
+    // Validación de montos iguales a cero
+    for (const [index, output] of transaction.outputs.entries()) {
+      if (output.amount == 0) {
+        errors.push(
+          createValidationError(
+            VALIDATION_ERRORS.ZERO_AMOUNT,
+            `Output at index ${index} has zero amount`
           )
         );
       }
